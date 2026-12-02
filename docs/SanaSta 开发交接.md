@@ -1,7 +1,7 @@
 # SanaSta · 开发交接文档
 
 > 写给接手维护的人（或未来的自己）。目标：**能在 30 分钟内知道「要改的东西在哪、怎么验证、怎么发版」。**
-> 代码位置：`C:\dsh\gal统计\galstats\` · 线上版本 v2.6.0 · 仓库 `github.com/aLKaphRah/SanaSta`
+> 代码位置：`C:\dsh\gal统计\galstats\` · 线上版本 v2.7.0 · 仓库 `github.com/aLKaphRah/SanaSta`
 
 ---
 
@@ -25,7 +25,7 @@
 
 ```
 ┌────────────────────────── renderer/ （唯一界面来源） ──────────────────────────┐
-│ index.html  styles.css  js/{core, pages, pages2, series, modals, charts, settings-extra, app}.js │
+│ index.html  styles.css  js/{core, pages, pages2, series, achievements, modals, charts, settings-extra, app}.js │
 └───────────────────────────────────┬────────────────────────────────────────────┘
                                     │ node tauri/sync-ui.js  （复制到 tauri/ui/ 并注入 shim）
 ┌───────────────────────────────────▼────────────────────────────────────────────┐
@@ -71,7 +71,7 @@ C:\dsh\gal统计\galstats\
 │  └─ src-tauri\
 │     ├─ src\
 │     │  ├─ main.rs        500  窗口/托盘/文件监听/事件循环 + IPC 注册 + 窗口尺寸收进工作区
-│     │  ├─ commands.rs   2552  43 个 IPC 命令 + commit() 写回管线 + build_model + 系列聚合
+│     │  ├─ commands.rs   2800  44 个 IPC 命令 + commit() 写回管线 + build_model + 系列/成就聚合
 │     │  ├─ patcher.rs    1098  业务写操作（全部通过 Xlsx 的单元格/行接口）+ 系列表写入
 │     │  ├─ zipxlsx.rs    1475  zip/XML 底层（读 sheet、写单元格、图片、结构校验、按需新建工作表）
 │     │  ├─ model.rs       560  列布局常量与检测、DimDef/dim_list、parse_games、parse_series 等解析
@@ -79,8 +79,9 @@ C:\dsh\gal统计\galstats\
 │     │  ├─ vndb.rs        376  VNDB API 客户端（搜索/作品/角色/图片，限流与重试）
 │     │  ├─ stats.rs       380  统计聚合（v2.6 起按 VNDB 角色 ID 去重）
 │     │  ├─ template.rs    170  生成标准空白表格（含四张表、cellimages 骨架）
+│     │  ├─ achievements.rs 660  成就目录/判定/只增不减状态（v2.7）
 │     │  └─ lib.rs           9  模块导出
-│     └─ src\bin\              20 个验证/调试程序（见第 11 节）
+│     └─ src\bin\              22 个验证/调试程序（见第 11 节）
 │
 ├─ build\installer.iss          Inno Setup 脚本（版本号在这里也有一处）
 ├─ dist\SanaSta.exe             打包进安装包的 exe（构建产物）
@@ -137,7 +138,8 @@ C:\dsh\gal统计\galstats\
 - 读：`read_sheet(name)` → `parse_sheet_xml`（**同列重复时保留第一份**）。
 - 写：`set_cell / set_cell_opt`（替换或插入单元格）、`set_row_styled`（整行重写）、`set_cell_cached_value`（只改公式缓存值 `<v>`）、`set_formula_text`（只改 `<f>` 文本）。
 - 定位：`scan_rows`（手写扫描所有行）、`find_row_range`、`find_cell_span`（**只在同号行内找**）、`find_cell_in`。
-- 结构校验：`fix_misplaced_cells`（错位单元格搬回/丢弃）、`normalize_rows`（重复行/单元格收敛）。
+- 结构校验：`fix_misplaced_cells`（错位单元格搬回/丢弃）、
+ormalize_rows`（重复行/单元格收敛）。
 - 图片：`cell_image_bytes`、`append_cell_image`（WPS DISPIMG 全套部件）、`image_size`、`ensure_cellimages`。
 - **按需新建工作表**：`ensure_sheet(name)`（v2.6，给「系列」表用）——同步改四处：`xl/workbook.xml` 的 `<sheets>`、`xl/_rels/workbook.xml.rels`、`[Content_Types].xml`、新 sheet 部件本身；`rId` 取现有最大编号 +1。
 
@@ -168,7 +170,7 @@ v2.6 新增：`write_series`（整表重写第 4 张表）、`append_series_memb
 
 ---
 
-## 5. IPC 命令清单（43 个）
+## 5. IPC 命令清单（44 个）
 
 > 前端调用名 → 后端函数名（驼峰/冒号被转换）。下表给后端名。
 
@@ -179,6 +181,7 @@ v2.6 新增：`write_series`（整表重写第 4 张表）、`append_series_memb
 | 作品写操作 | `game_save`、`game_note`、`game_delete`、`game_rename`、`game_create`、`game_create_batch` |
 | 女主/图墙 | `favorite_create`、`favorite_rename`、`favorite_rebind`、`wall_move`、`wall_append_for_game`、`wall_dedupe`（清理重复立绘） |
 | 系列 | `series_save`（全量保存/删除）、`series_apply_single_favorite`（把多部作品女主统一成系列女主） |
+| 成就 | `achievements_reset`（清空并立即按当前数据重算） |
 | 映射 | `mapping_bind_game`、`mapping_bind_favorite` |
 | VNDB | `vndb_search`、`vndb_vn`、`vndb_primary_female`、`vndb_search_character`、`vndb_character` |
 | 图片 | `img_ensure` |
@@ -193,7 +196,8 @@ v2.6 新增：`write_series`（整表重写第 4 张表）、`append_series_memb
 ## 6. 数据模型
 
 ### 6.1 配置（`%APPDATA%\SanaSta\config.json`，camelCase）
-`xlsxPath`、`backupKeep`、`pageSize`、`sheetNames{games,favorites,wall,series}`、`vaCountAll`、`weights`、`scales`、`dims[]`、`namePrefer`(original|romaji)、`titleFrom`(input|original)、`clickOutsideClose`、`closeAction`(exit|tray)、`autoWrite`、`openExportDir`、`exportDir`、**`seriesEnabled`（默认 true）**、**`seriesFavMulti`（默认 false=单个女主）**。
+`xlsxPath`、`backupKeep`、`pageSize`、`sheetNames{games,favorites,wall,series}`、`vaCountAll`、`weights`、`scales`、`dims[]`、
+amePrefer`(original|romaji)、`titleFrom`(input|original)、`clickOutsideClose`、`closeAction`(exit|tray)、`autoWrite`、`openExportDir`、`exportDir`、**`seriesEnabled`（默认 true）**、**`seriesFavMulti`（默认 false=单个女主）**、**`achievementsEnabled`（默认 true）**、**`achievementToast`（off/3s/5s/10s/manual，默认 5s）**。
 > Rust 侧 `#[serde(rename_all="camelCase")]`，**新增字段一律加 `#[serde(default)]`**，否则老配置解析失败会静默回落默认值。`SheetNames` 已加容器级 `#[serde(default)]`，老 config 缺 `series` 时自动补 "系列"。
 
 ### 6.2 表格列布局（v2.5 起）
@@ -212,7 +216,7 @@ A 序号 · B 游戏名 · **C～L 评分项（最多 10）** · **M 主观调�
 > B 列只存显示名：`favorite_rename` 改女主名时会按 `charId` 找到 `mapping.seriesFav` 里的显示名，再用 `rename_series_favorite_name` 同步改写这里的 B 列，避免改名后系列认不到人。
 
 ### 6.3 其它文件
-`cache.json`（VNDB 数据）· `mapping.json`（名字↔VNDB；v2.6 起还有 `seriesFav: {系列名: [{vnId,charId,displayName}]}`）· `profile.json`（用户名/头像）· `backups\评分表_<时间戳>.xlsx` · `cache\images\`（`vn_*`、`cell_*`、`fav_*`、`char_*`）。
+`cache.json`（VNDB 数据）· `mapping.json`（名字↔VNDB；v2.6 起还有 `seriesFav: {系列名: [{vnId,charId,displayName}]}`）· `profile.json`（用户名/头像）· `achievements.json`（成就状态，v2.7）· `backups\评分表_<时间戳>.xlsx` · `cache\images\`（`vn_*`、`cell_*`、`fav_*`、`char_*`）。
 
 ---
 
@@ -244,7 +248,8 @@ commit(state, mutator):
 
 1. **`find_cell_span` 只在「行号与引用一致」的行内查找**，找不到返回 `None`，**绝不全表乱找**。
 2. `find_row_range` / `find_cell_span` 用**手写字节扫描**（`scan_rows`），不要改回正则——正则对 `<rowBreaks>`、属性顺序、自闭合、重复结构都不可靠。
-3. 所有写盘走 `Patcher::save_clean`：先 `fix_misplaced_cells`（错位单元格：目标行已有同引用就丢弃错位那份）+ `normalize_rows`（重复行/重复单元格收敛，保留第一份），再 `save`。
+3. 所有写盘走 `Patcher::save_clean`：先 `fix_misplaced_cells`（错位单元格：目标行已有同引用就丢弃错位那份）+ 
+ormalize_rows`（重复行/重复单元格收敛，保留第一份），再 `save`。
 4. 解析侧 `parse_sheet_xml` 对同列重复**保留第一份**，与写入侧语义一致。
 5. **`set_cell` / `set_row_styled` 的"补插单元格"分支仍是老实现**：涉及"新增/追加单元格"的场景，改完必须用 `rowdbg` 验证写出来的行结构是干净的（见第 11 节）。
 6. **`ensure_sheet`（v2.6）只给程序自己维护的「系列」表用**：它要同步改 workbook / rels / content-types 三处 XML，任何一个写错都会让整个文件打不开。改这里之后必须跑 `seriestest`（含 XML 三处断言）+ 用真实表格副本启动一次 GUI；`commit()` 的自检也要保留"能 read_sheet 系列表"这一条。
@@ -266,6 +271,8 @@ commit(state, mutator):
 | 图墙重复清理 | `patcher.append_wall_images`(插入拦截) + `patcher.dedupe_wall` + `commands.rs`(启动 `ensure_wall_deduped`) | 判据是图片内容哈希，别改回名字/位置 |
 | 统计去重口径 | `stats.rs`(`char_seen` 按 `ch.id`) + `commands.rs` 图墙去重后传 `wall_counts` | 统计卡「已去重 N」来自 `summary.mainCharDuplicates/favDuplicates` |
 | 默认窗口尺寸 | `main.rs`(`DEFAULT_WIN_W/H`、`fit_window_to_work_area`) | 屏幕放不下时要收进工作区，否则底部被任务栏挡住 |
+| 成就判定/新增成就 | `achievements.rs`(目录+`evaluate`) + `commands.rs`(`build_model` 组装 `AchData`) + `achievements.js` | 状态只增不减；首次回溯只汇总；统计类按角色 ID 去重；新增一类要同步 `build_items` |
+| 加统计图表 | `stats.rs`(聚合) + `charts.js`(option/导出) + `pages2.js`(renderStats) | 导出标题要自解释；`downloadAllCharts` 的 map 也要加 |
 | 改列结构/迁移 | `model.rs`(列常量) + `patcher.migrate_layout` | 迁移前备份、双布局兼容、全库 grep 硬编码列号 |
 | 加 VNDB 字段 | `vndb.rs` + `commands.rs` 的 `vn_json` + 前端展示 | 日文原名优先 |
 | 加一个 IPC 命令 | `commands.rs` 写函数 + `main.rs` 注册 | 名字要匹配 shim 的转换规则 |
@@ -330,6 +337,8 @@ Copy-Item target\release\sanasta.exe 'C:\Apps\SanaSta\SanaSta.exe' -Force   # �
 | `ctest` / `citest` / `deltest` | commit / 单元格图片 / 删除 |
 | `wtest` / `vndbtest` | xlsx 读写 / VNDB 接口 |
 | `seriestest` | ★ v2.6：系列表建表/写入/解析/成员追加/女主换人/图墙去重 全链路（含 workbook、rels、content-types 三处 XML 断言） |
+| `achdbg` | ★ v2.7：成就判定全类目（阶段/勋章/统计/其它）、只增不减、统计字段替换、回溯汇总、不重复弹 |
+| `achreal` | 用真实数据副本跑一遍 `build_model`，打印成就状态与发色/声优/会社/偏度分布（调参用） |
 
 **GUI 自动化验证要点**：用 `Start-Process ... -RedirectStandardError 文件 -PassThru` 起程序（GUI 子进程会继承 stdout 导致工具挂死）；注入脚本等页面就绪要用 **300ms 短轮询**（不活跃窗口的长 `setTimeout` 会被 WebView 节流）；截图用 `PrintWindow`，但**它抓到的是旧帧**，需先 `SetWindowPos` 把窗口宽缩 1px 再复原强制重绘。
 
@@ -347,6 +356,7 @@ Copy-Item target\release\sanasta.exe 'C:\Apps\SanaSta\SanaSta.exe' -Force   # �
 - **SmartScreen**：exe 未签名，首次运行会提示；自签名证书**不能**解决信誉判定，需要 OV/EV 或 Trusted Signing。
 - **升级不丢配置的验证法**：安装前后各取一次 `config.json` / `profile.json` 的 `Get-FileHash` 比对。
 - **屏幕缩放**：本机 1920×1080 @125% → 逻辑工作区只有 **1536×816**。Tauri 的 `inner_size` 是逻辑像素，1660×960 会被系统钳到任务栏外；`fit_window_to_work_area` 用 `SystemParametersInfoW(SPI_GETWORKAREA)` + 显示器 scale 再收一次，保证完整落在桌面内（大屏仍是 1660×960）。
+- **成就事件只随第一次模型返回**：`commit` 内部已经 `build_model` 过一次；命令末尾不要再 `build_model` 一次，否则解锁事件在第一次就被消耗、返回给前端的是空 `unlocks`（`game:create` 曾因此"成就拿到了但不弹提示"，v2.7 修复为复用 commit 的模型）。
 - **DSH 沙箱下不要指望 GUI 自动化**：受限沙箱里 WebView2 创建会失败（`HRESULT(0x8000FFFF)`，命名管道/COM 被拦）；需要在不限沙箱的普通进程里 `Start-Process` 起 exe。数据目录放在 `C:\dsh` 下同样会失败（WebView2 用户目录写不了），调试实例请放 `C:\Apps\...`。
 
 ---
@@ -372,3 +382,8 @@ Copy-Item target\release\sanasta.exe 'C:\Apps\SanaSta\SanaSta.exe' -Force   # �
 - 每次发版在 `SanaSta 使用说明.md` 追加「## vX.Y.Z 更新（日期）」小节，分类写「修复 / 新增 / 改进」；
 - Release 正文与之一致，并给出下载直链；
 - 若某次改动触碰了**写回层 / 列结构 / 配置文件格式**，必须在这一节里显式说明，并在文档里同步更新第 6、8 节。
+
+
+
+
+
