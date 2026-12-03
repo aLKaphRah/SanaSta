@@ -1,7 +1,7 @@
 # SanaSta · 开发交接文档
 
 > 写给接手维护的人（或未来的自己）。目标：**能在 30 分钟内知道「要改的东西在哪、怎么验证、怎么发版」。**
-> 代码位置：`C:\dsh\gal统计\galstats\` · 线上版本 v2.7.0 · 仓库 `github.com/aLKaphRah/SanaSta`
+> 代码位置：`C:\dsh\gal统计\galstats\` · 线上版本 v2.7.1 · 仓库 `github.com/aLKaphRah/SanaSta`
 
 ---
 
@@ -79,8 +79,9 @@ C:\dsh\gal统计\galstats\
 │     │  ├─ vndb.rs        376  VNDB API 客户端（搜索/作品/角色/图片，限流与重试）
 │     │  ├─ stats.rs       380  统计聚合（v2.6 起按 VNDB 角色 ID 去重）
 │     │  ├─ template.rs    170  生成标准空白表格（含四张表、cellimages 骨架）
-│     │  ├─ achievements.rs 660  成就目录/判定/只增不减状态（v2.7）
+│     │  ├─ achievements.rs 900  成就目录/判定/只增不减状态（v2.7，含作品类）
 │     │  └─ lib.rs           9  模块导出
+│     ├─ assets\works_achievements.json  作品类成就目录（标题/VNDB ID/会社/女主，可编辑）
 │     └─ src\bin\              22 个验证/调试程序（见第 11 节）
 │
 ├─ build\installer.iss          Inno Setup 脚本（版本号在这里也有一处）
@@ -110,6 +111,7 @@ C:\dsh\gal统计\galstats\
 | 卡片/抽屉上的系列胶囊 | `series.js` | `seriesChipRow`（关闭系列功能时自动隐藏） |
 | 新建作品后并入系列（共用女主） | `series.js` | `attachGameToSeries`、`updateSeriesFavs` |
 | 最喜爱女主改名 | `pages.js` | `openFavRenameModal` + `favorite_rename`（迁移 mapping 键、同步 seriesFav 与系列表 B 列） |
+| 最喜爱女主换绑 | `modals.js` + `favorite_rebind` + `patcher.set_favorite_image` | 必须走 rebind（写名字+换表 2 立绘+带成就事件）；`mapping:bindFavorite` 只改映射不写表（v2.7.1 前换绑 bug 来源） |
 | 统计总览页（统计卡 + 六图） | `pages.js`/`charts.js` | `renderStats` → `renderStatsCharts`、各 `*Option` |
 | 立绘图墙 | `pages.js` | `renderWall` |
 | 匹配管理页 | `pages.js`/`modals.js` | `renderMatching`、`openGameMatcher`、`openFavoriteMatcher` |
@@ -216,7 +218,7 @@ A 序号 · B 游戏名 · **C～L 评分项（最多 10）** · **M 主观调�
 > B 列只存显示名：`favorite_rename` 改女主名时会按 `charId` 找到 `mapping.seriesFav` 里的显示名，再用 `rename_series_favorite_name` 同步改写这里的 B 列，避免改名后系列认不到人。
 
 ### 6.3 其它文件
-`cache.json`（VNDB 数据）· `mapping.json`（名字↔VNDB；v2.6 起还有 `seriesFav: {系列名: [{vnId,charId,displayName}]}`）· `profile.json`（用户名/头像）· `achievements.json`（成就状态，v2.7）· `backups\评分表_<时间戳>.xlsx` · `cache\images\`（`vn_*`、`cell_*`、`fav_*`、`char_*`）。
+`cache.json`（VNDB 数据）· `mapping.json`（名字↔VNDB；v2.6 起还有 `seriesFav: {系列名: [{vnId,charId,displayName}]}`）· `profile.json`（用户名/头像）· `achievements.json`（成就状态，v2.7；含 `work_progress` 作品类进度）· `backups\评分表_<时间戳>.xlsx` · `cache\images\`（`vn_*`、`cell_*`、`fav_*`、`char_*`）。
 
 ---
 
@@ -272,6 +274,7 @@ ormalize_rows`（重复行/重复单元格收敛，保留第一份），再 `sav
 | 统计去重口径 | `stats.rs`(`char_seen` 按 `ch.id`) + `commands.rs` 图墙去重后传 `wall_counts` | 统计卡「已去重 N」来自 `summary.mainCharDuplicates/favDuplicates` |
 | 默认窗口尺寸 | `main.rs`(`DEFAULT_WIN_W/H`、`fit_window_to_work_area`) | 屏幕放不下时要收进工作区，否则底部被任务栏挡住 |
 | 成就判定/新增成就 | `achievements.rs`(目录+`evaluate`) + `commands.rs`(`build_model` 组装 `AchData`) + `achievements.js` | 状态只增不减；首次回溯只汇总；统计类按角色 ID 去重；新增一类要同步 `build_items` |
+| 作品类成就 | `assets/works_achievements.json`(数据) + `achievements.rs`(`work_current`/`game_matches_target`) | 按 VNDB ID 匹配、名字兜底；进度存 `achievements.json` 的 `work_progress`（只增不减）；首次静默初始化 |
 | 加统计图表 | `stats.rs`(聚合) + `charts.js`(option/导出) + `pages2.js`(renderStats) | 导出标题要自解释；`downloadAllCharts` 的 map 也要加 |
 | 改列结构/迁移 | `model.rs`(列常量) + `patcher.migrate_layout` | 迁移前备份、双布局兼容、全库 grep 硬编码列号 |
 | 加 VNDB 字段 | `vndb.rs` + `commands.rs` 的 `vn_json` + 前端展示 | 日文原名优先 |
@@ -337,7 +340,7 @@ Copy-Item target\release\sanasta.exe 'C:\Apps\SanaSta\SanaSta.exe' -Force   # �
 | `ctest` / `citest` / `deltest` | commit / 单元格图片 / 删除 |
 | `wtest` / `vndbtest` | xlsx 读写 / VNDB 接口 |
 | `seriestest` | ★ v2.6：系列表建表/写入/解析/成员追加/女主换人/图墙去重 全链路（含 workbook、rels、content-types 三处 XML 断言） |
-| `achdbg` | ★ v2.7：成就判定全类目（阶段/勋章/统计/其它）、只增不减、统计字段替换、回溯汇总、不重复弹 |
+| `achdbg` | ★ v2.7：成就判定全类目（阶段/勋章/统计/其它/作品类）、只增不减、统计字段替换、回溯汇总、不重复弹、作品进度事件 |
 | `achreal` | 用真实数据副本跑一遍 `build_model`，打印成就状态与发色/声优/会社/偏度分布（调参用） |
 
 **GUI 自动化验证要点**：用 `Start-Process ... -RedirectStandardError 文件 -PassThru` 起程序（GUI 子进程会继承 stdout 导致工具挂死）；注入脚本等页面就绪要用 **300ms 短轮询**（不活跃窗口的长 `setTimeout` 会被 WebView 节流）；截图用 `PrintWindow`，但**它抓到的是旧帧**，需先 `SetWindowPos` 把窗口宽缩 1px 再复原强制重绘。
@@ -382,6 +385,13 @@ Copy-Item target\release\sanasta.exe 'C:\Apps\SanaSta\SanaSta.exe' -Force   # �
 - 每次发版在 `SanaSta 使用说明.md` 追加「## vX.Y.Z 更新（日期）」小节，分类写「修复 / 新增 / 改进」；
 - Release 正文与之一致，并给出下载直链；
 - 若某次改动触碰了**写回层 / 列结构 / 配置文件格式**，必须在这一节里显式说明，并在文档里同步更新第 6、8 节。
+
+
+
+
+
+
+
 
 
 
