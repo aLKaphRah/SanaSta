@@ -1,7 +1,7 @@
 # SanaSta · 开发交接文档
 
 > 写给接手维护的人（或未来的自己）。目标：**能在 30 分钟内知道「要改的东西在哪、怎么验证、怎么发版」。**
-> 代码位置：`C:\dsh\gal统计\galstats\` · 线上版本 v2.7.2 · 仓库 `github.com/aLKaphRah/SanaSta`
+> 代码位置：`C:\dsh\gal统计\galstats\` · 线上版本 v2.7.3 · 仓库 `github.com/aLKaphRah/SanaSta`
 
 ---
 
@@ -25,7 +25,8 @@
 
 ```
 ┌────────────────────────── renderer/ （唯一界面来源） ──────────────────────────┐
-│ index.html  styles.css  js/{core, pages, pages2, series, achievements, modals, charts, settings-extra, app}.js │
+│ index.html  styles.css  js/{core, pages, pages2, series, achievements, modals, charts, settings-extra, app}.js
+│ assets/  icon.png  sidebar.png  background.jpg  loading.png  writing.png（界面装饰图，v2.7.3） │
 └───────────────────────────────────┬────────────────────────────────────────────┘
                                     │ node tauri/sync-ui.js  （复制到 tauri/ui/ 并注入 shim）
 ┌───────────────────────────────────▼────────────────────────────────────────────┐
@@ -200,7 +201,7 @@ v2.6 新增：`write_series`（整表重写第 4 张表）、`append_series_memb
 
 ### 6.1 配置（`%APPDATA%\SanaSta\config.json`，camelCase）
 `xlsxPath`、`backupKeep`、`pageSize`、`sheetNames{games,favorites,wall,series}`、`vaCountAll`、`weights`、`scales`、`dims[]`、
-amePrefer`(original|romaji)、`titleFrom`(input|original)、`clickOutsideClose`、`closeAction`(exit|tray)、`autoWrite`、`openExportDir`、`exportDir`、**`seriesEnabled`（默认 true）**、**`seriesFavMulti`（默认 false=单个女主）**、**`achievementsEnabled`（默认 true）**、**`achievementToast`（off/3s/5s/10s/manual，默认 5s）**、**`chartExportFull`（默认 false=折叠导出）**、**`sumSheetColumns`（"1"/"2"，默认 "1"）**。
+amePrefer`(original|romaji)、`titleFrom`(input|original)、`clickOutsideClose`、`closeAction`(exit|tray)、`autoWrite`、`openExportDir`、`exportDir`、**`seriesEnabled`（默认 true）**、**`seriesFavMulti`（默认 false=单个女主）**、**`achievementsEnabled`（默认 true）**、**`achievementToast`（off/3s/5s/10s/manual，默认 5s）**、**`chartExportFull`（默认 false=折叠导出）**、**`sumSheetColumns`（"1"/"2"，默认 "1"）**、**`uiBeautify`（默认 true，界面美化）**。
 > Rust 侧 `#[serde(rename_all="camelCase")]`，**新增字段一律加 `#[serde(default)]`**，否则老配置解析失败会静默回落默认值。`SheetNames` 已加容器级 `#[serde(default)]`，老 config 缺 `series` 时自动补 "系列"。
 
 ### 6.2 表格列布局（v2.5 起）
@@ -386,6 +387,9 @@ Copy-Item target\release\sanasta.exe 'C:\Apps\SanaSta\SanaSta.exe' -Force   # �
 - 每次发版在 `SanaSta 使用说明.md` 追加「## vX.Y.Z 更新（日期）」小节，分类写「修复 / 新增 / 改进」；
 - Release 正文与之一致，并给出下载直链；
 - 若某次改动触碰了**写回层 / 列结构 / 配置文件格式**，必须在这一节里显式说明，并在文档里同步更新第 6、8 节。
+
+
+
 
 
 
