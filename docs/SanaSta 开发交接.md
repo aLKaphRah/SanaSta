@@ -1,7 +1,7 @@
 # SanaSta · 开发交接文档
 
 > 写给接手维护的人（或未来的自己）。目标：**能在 30 分钟内知道「要改的东西在哪、怎么验证、怎么发版」。**
-> 代码位置：`C:\dsh\gal统计\galstats\` · 线上版本 v2.7.3 · 仓库 `github.com/aLKaphRah/SanaSta`
+> 代码位置：`C:\dsh\gal统计\galstats\` · 线上版本 v2.7.4 · 仓库 `github.com/aLKaphRah/SanaSta`
 
 ---
 
@@ -201,7 +201,7 @@ v2.6 新增：`write_series`（整表重写第 4 张表）、`append_series_memb
 
 ### 6.1 配置（`%APPDATA%\SanaSta\config.json`，camelCase）
 `xlsxPath`、`backupKeep`、`pageSize`、`sheetNames{games,favorites,wall,series}`、`vaCountAll`、`weights`、`scales`、`dims[]`、
-amePrefer`(original|romaji)、`titleFrom`(input|original)、`clickOutsideClose`、`closeAction`(exit|tray)、`autoWrite`、`openExportDir`、`exportDir`、**`seriesEnabled`（默认 true）**、**`seriesFavMulti`（默认 false=单个女主）**、**`achievementsEnabled`（默认 true）**、**`achievementToast`（off/3s/5s/10s/manual，默认 5s）**、**`chartExportFull`（默认 false=折叠导出）**、**`sumSheetColumns`（"1"/"2"，默认 "1"）**、**`uiBeautify`（默认 true，界面美化）**。
+amePrefer`(original|romaji)、`titleFrom`(input|original)、`clickOutsideClose`、`closeAction`(exit|tray)、`autoWrite`、`openExportDir`、`exportDir`、**`seriesEnabled`（默认 true）**、**`seriesFavMulti`（默认 false=单个女主）**、**`achievementsEnabled`（默认 true）**、**`achievementToast`（off/3s/5s/10s/manual，默认 5s）**、**`chartExportFull`（默认 false=折叠导出）**、**`sumSheetColumns`（"1"/"2"，默认 "1"）**、**`uiBeautify`（默认 true，界面美化）**、**`backupKeep`（0=不备份 / 10 / 20 / 30 / 32767=无上限，默认 10）与 `backupKeepCustom`（是否主动改过，老默认 30 自动迁到 10）**。
 > Rust 侧 `#[serde(rename_all="camelCase")]`，**新增字段一律加 `#[serde(default)]`**，否则老配置解析失败会静默回落默认值。`SheetNames` 已加容器级 `#[serde(default)]`，老 config 缺 `series` 时自动补 "系列"。
 
 ### 6.2 表格列布局（v2.5 起）
@@ -405,3 +405,17 @@ Copy-Item target\release\sanasta.exe 'C:\Apps\SanaSta\SanaSta.exe' -Force   # �
 
 
 
+
+
+---
+
+## v2.7.4 维护要点（2026-12-11）
+
+- **确认弹窗**：WebView2 里 `window.confirm` 会被静默跳过（表现为"还没点确认就执行了"），所有确认统一用 `askChoice(title, text, yes, no)`（叉号/Esc 返回 `null`=取消）。
+- **封面替换**：`game_set_cover` / `game_reset_cover` 写 `vn_<id>.*`，写前必须 `store.remove_image(key)`（同一 key 可能已有 .jpg/.png 两种扩展名，`find_image` 会取到旧的）；模型里的封面 URL 带 `?v=<mtime>` 破浏览器缓存。
+- **图墙换图**：新图用 `add_cell_image` 生成新 image_id，并把 `{old_image_id, char_id, vn_id}` 记进 `mapping.wall_custom`；还原时按 char 从缓存/VNDB 重取原图，否则回写 old image_id。
+- **新建作品封面**：`game_create` 接受 `coverDataUrl`（前端搜索时已加载的图），失败则后端下缩略图，保证创建完立即有封面。
+- **备份**：`backupKeep` 0=不备份 / 10 / 20 / 30 / 32767=无上限（旧版 1000000 兼容映射）；`backupKeepCustom` 标记用户是否主动改过，老默认 30 会自动迁到 10；新增 `backup_prune`（按上限清理）与 `backup_clear`（清空）。
+- **排序/筛选**：前端状态 `S.libFilter`（dev/year/score/note/series/dims）、`S.libSort`+`S.libDir`；作品名用 `Intl.Collator('zh-Hans')` 排。
+- **更新下载**：`update_install` 使用独立 reqwest 客户端（600s 超时、关闭压缩、octet-stream），失败统一提示"网络连接超时，请稍后再试或手动更新"。
+- **外链打开**：`url_open` 用 `cmd /C start "" <url>`（explorer.exe 对带 `?query` 的 URL 会当本地路径）。
