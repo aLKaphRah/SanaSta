@@ -1,5 +1,10 @@
 # 构建产物（安装包走 Releases，不进仓库）
 dist/*.exe
-*.tmp
+output/
 target/
 node_modules/
+*.tmp
+*.bak
+# generated ui (run: node tauri/sync-ui.js)
+tauri/ui/
+tauri/src-tauri/gen/

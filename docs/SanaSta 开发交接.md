@@ -419,3 +419,15 @@ Copy-Item target\release\sanasta.exe 'C:\Apps\SanaSta\SanaSta.exe' -Force   # �
 - **排序/筛选**：前端状态 `S.libFilter`（dev/year/score/note/series/dims）、`S.libSort`+`S.libDir`；作品名用 `Intl.Collator('zh-Hans')` 排。
 - **更新下载**：`update_install` 使用独立 reqwest 客户端（600s 超时、关闭压缩、octet-stream），失败统一提示"网络连接超时，请稍后再试或手动更新"。
 - **外链打开**：`url_open` 用 `cmd /C start "" <url>`（explorer.exe 对带 `?query` 的 URL 会当本地路径）。
+
+---
+
+## v2.7.5 维护要点（2026-12-20）
+
+- **成就目录** `src-tauri/assets/works_achievements.json`：新增可选字段 `hidden: true`（隐藏成就，未获得不显示/不计入统计）、`cases: [{targets, favorites}]` 配合 `type: "title_fav_any"`（多组"作品+最喜爱女主"任一命中）。`type: "all_others"` 为「全收集」：evaluate 里在其它成就算完后用 `all_others_done(st)` 判定，跳过隐藏项。隐藏成就解锁前不推送进度事件（`else if !def.hidden || cur >= total`）。
+- **修改最喜爱女主**：`favorite_rebind` 新增 `keep_vn: Option<bool>`；前端 matcher 传 `keepVn: true`（保持卡片原 vnId，只换角色）。`favorite:rebind` 的 `keep_vn=false` 仍会按传入 vnId 改绑（作品抽屉的 picker 用）。改完 vnId 会通过 `fav_by_vn` 影响该 VN 作品的成就判定（`AchGame.fav_char_id`），所以不能随便改。
+- **加载图**：`loading(on, text, kind)` 支持第三参 `'writing'|'searching'|'loading'` 显式指定；缺省按文字（含"写"→writing，含"搜索|VNDB"→searching）。写表/保存类调用都显式传 writing，VNDB 抓取传 searching。
+- **图墙删除**：`wall_delete(imageId,row,col)`（commands.rs）→ `patcher.delete_wall_item`（同行左移）+ 若图片哈希匹配某张最喜爱女主卡则 `patcher.delete_favorite_card(index)`（按阅读顺序整体前移到 31×5 固定槽位）+ 清理 mapping.favorites / mapping.series_fav / wall_custom + `write_series` 重写表 4。表单 2 槽位：band r=1,3..61，cols 1/3/5/7/9，标题在 (r,col)、图在 (r+1,col)、名字在 (r+1,col+1)。
+- **统计图展开**：前端 `S.chartsExpanded`（对象 id→bool），`renderStatsCharts` 按它选择 `maxRows`；`fitChartHeight` 可逆设置高度（先清空 style.height 再按需撑高）；切换页面时 `go()` 清空。可展开的 4 张：chart-dev / chart-va-all / chart-va-fav / chart-dev-avg（`EXPANDABLE_CHARTS`）。
+- **新建作品备注**：`game_create` 新增 `note: Option<String>`，commit 内 `set_game_note(ng.row, note)`；前端 `#cg-note`。
+- **源码发布**：git 直连 github 不通，用 GitHub REST Git Data API（blobs→tree→commit→update ref）推送源码；Release 同时附 `SanaSta-<ver>-Source.zip`。README 含"从源码构建"。

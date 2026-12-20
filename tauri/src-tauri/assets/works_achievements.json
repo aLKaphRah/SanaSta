@@ -1,0 +1,1794 @@
+[
+  {
+    "id": "crossdress",
+    "title": "女装大佬",
+    "condition": "游玩 近月少女的礼仪、少女理论及其周边、近月少女的礼仪2、少女*领域、寄宿少女的誓言与魔法",
+    "type": "titles",
+    "total": 5,
+    "targets": [
+      {
+        "ids": [
+          "v10680"
+        ],
+        "names": [
+          "近月少女的礼仪"
+        ]
+      },
+      {
+        "ids": [
+          "v12246"
+        ],
+        "names": [
+          "少女理论及其周边"
+        ]
+      },
+      {
+        "ids": [
+          "v15293"
+        ],
+        "names": [
+          "近月少女的礼仪2"
+        ]
+      },
+      {
+        "ids": [
+          "v18149"
+        ],
+        "names": [
+          "少女*领域",
+          "少女领域"
+        ]
+      },
+      {
+        "ids": [
+          "v55281"
+        ],
+        "names": [
+          "寄宿少女的誓言与魔法"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "split_9nine",
+    "title": "分割商法",
+    "condition": "游玩 9-nine 全系列（包括新章和外传）",
+    "type": "titles",
+    "total": 6,
+    "targets": [
+      {
+        "ids": [
+          "v19829"
+        ],
+        "names": [
+          "9-nine-九次九日九重色"
+        ]
+      },
+      {
+        "ids": [
+          "v21668"
+        ],
+        "names": [
+          "9-nine-天色天歌天籁音"
+        ]
+      },
+      {
+        "ids": [
+          "v23740"
+        ],
+        "names": [
+          "9-nine-春色春恋春熙风"
+        ]
+      },
+      {
+        "ids": [
+          "v26523"
+        ],
+        "names": [
+          "9-nine-雪色雪花雪之痕"
+        ]
+      },
+      {
+        "ids": [
+          "v29724"
+        ],
+        "names": [
+          "9-nine-新章"
+        ]
+      },
+      {
+        "ids": [
+          "v52407"
+        ],
+        "names": [
+          "9-nine-外传"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "wa2",
+    "title": "白学家",
+    "condition": "游玩 白色相簿2",
+    "type": "titles",
+    "total": 1,
+    "targets": [
+      {
+        "ids": [
+          "v7771"
+        ],
+        "names": [
+          "白色相簿2"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "da_capo",
+    "title": "初音岛",
+    "condition": "游玩 D.C. 1-5 正篇",
+    "type": "titles",
+    "total": 5,
+    "targets": [
+      {
+        "ids": [
+          "v264"
+        ],
+        "names": [
+          "D.C.",
+          "初音岛"
+        ]
+      },
+      {
+        "ids": [
+          "v266"
+        ],
+        "names": [
+          "D.C.II",
+          "初音岛II"
+        ]
+      },
+      {
+        "ids": [
+          "v6438"
+        ],
+        "names": [
+          "D.C.III",
+          "初音岛III"
+        ]
+      },
+      {
+        "ids": [
+          "v24351"
+        ],
+        "names": [
+          "D.C.4",
+          "初音岛4"
+        ]
+      },
+      {
+        "ids": [
+          "v36687"
+        ],
+        "names": [
+          "D.C.5",
+          "初音岛5"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sprite_any",
+    "title": "sbrite",
+    "condition": "游玩 sprite 社的一部作品（苍之彼方四重奏及其 EX 除外）",
+    "type": "company_exclude",
+    "company": "sprite",
+    "aliases": [
+      "sprite"
+    ],
+    "exclude_ids": [
+      "v12849",
+      "v20228",
+      "v21438",
+      "v32620"
+    ],
+    "total": 1
+  },
+  {
+    "id": "sky",
+    "title": "从天空到宇宙",
+    "condition": "游玩 仰望夜空的星辰、冲破万里晴空之上、苍之彼方的四重奏",
+    "type": "titles",
+    "total": 3,
+    "targets": [
+      {
+        "ids": [
+          "v1474"
+        ],
+        "names": [
+          "仰望夜空的星辰",
+          "星空のメモリア"
+        ]
+      },
+      {
+        "ids": [
+          "v15077"
+        ],
+        "names": [
+          "冲破万里晴空之上"
+        ]
+      },
+      {
+        "ids": [
+          "v12849"
+        ],
+        "names": [
+          "苍之彼方的四重奏",
+          "蒼の彼方のフォーリズム",
+          "Ao no Kanata no Four Rhythm"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "moe9",
+    "title": "萌新入坑",
+    "condition": "游玩一部「萌新九宫格」分类下的作品",
+    "type": "any",
+    "total": 1,
+    "targets": [
+      {
+        "ids": [
+          "v15166"
+        ],
+        "names": [
+          "若能与你再次相见"
+        ]
+      },
+      {
+        "ids": [
+          "v701"
+        ],
+        "names": [
+          "夏空彼方",
+          "夏空カナタ"
+        ]
+      },
+      {
+        "ids": [
+          "v17516"
+        ],
+        "names": [
+          "想要传达给你的爱恋",
+          "恋×シンアイ彼女"
+        ]
+      },
+      {
+        "ids": [
+          "v7302"
+        ],
+        "names": [
+          "初雪樱",
+          "はつゆきさくら"
+        ]
+      },
+      {
+        "ids": [
+          "v15871"
+        ],
+        "names": [
+          "纸上的魔法使",
+          "紙の上の魔法使い"
+        ]
+      },
+      {
+        "ids": [
+          "v1445"
+        ],
+        "names": [
+          "Aster"
+        ]
+      },
+      {
+        "ids": [
+          "v14062"
+        ],
+        "names": [
+          "魔女恋爱日记",
+          "魔女こいにっき"
+        ]
+      },
+      {
+        "ids": [
+          "v15143"
+        ],
+        "names": [
+          "杀恋~悠久流传的恋之歌~",
+          "杀恋"
+        ]
+      },
+      {
+        "ids": [
+          "v14886"
+        ],
+        "names": [
+          "晴霁之后定是菜花盛开的好天气"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sanoba",
+    "title": "0721",
+    "condition": "游玩 魔女的夜宴",
+    "type": "titles",
+    "total": 1,
+    "targets": [
+      {
+        "ids": [
+          "v16044"
+        ],
+        "names": [
+          "魔女的夜宴",
+          "サノバウィッチ"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "school_days",
+    "title": "诚哥",
+    "condition": "游玩 School Days",
+    "type": "titles",
+    "total": 1,
+    "targets": [
+      {
+        "ids": [
+          "v14"
+        ],
+        "names": [
+          "School Days"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ciallo",
+    "title": "Ciallo～(∠・ω< )⌒★",
+    "condition": "游玩 魔女的夜宴、千恋万花、金辉恋曲四重奏",
+    "type": "titles",
+    "total": 3,
+    "targets": [
+      {
+        "ids": [
+          "v16044"
+        ],
+        "names": [
+          "魔女的夜宴"
+        ]
+      },
+      {
+        "ids": [
+          "v19073"
+        ],
+        "names": [
+          "千恋万花",
+          "千恋*万花"
+        ]
+      },
+      {
+        "ids": [
+          "v21852"
+        ],
+        "names": [
+          "金辉恋曲四重奏",
+          "金色ラブリッチェ"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "warm",
+    "title": "暖人心田",
+    "condition": "游玩三部新岛夕执笔的作品",
+    "type": "titles",
+    "total": 3,
+    "targets": [
+      {
+        "ids": [
+          "v1354"
+        ],
+        "names": [
+          "聖炎天使エレアノール"
+        ]
+      },
+      {
+        "ids": [
+          "v775"
+        ],
+        "names": [
+          "Coming×Humming!!"
+        ]
+      },
+      {
+        "ids": [
+          "v1755"
+        ],
+        "names": [
+          "ナツユメナギサ"
+        ]
+      },
+      {
+        "ids": [
+          "v4851"
+        ],
+        "names": [
+          "キサラギGOLD★STAR"
+        ]
+      },
+      {
+        "ids": [
+          "v7302"
+        ],
+        "names": [
+          "はつゆきさくら",
+          "初雪樱"
+        ]
+      },
+      {
+        "ids": [
+          "v13342"
+        ],
+        "names": [
+          "きみと僕との騎士の日々"
+        ]
+      },
+      {
+        "ids": [
+          "v14062"
+        ],
+        "names": [
+          "魔女こいにっき",
+          "魔女恋爱日记"
+        ]
+      },
+      {
+        "ids": [
+          "v17516"
+        ],
+        "names": [
+          "恋×シンアイ彼女",
+          "想要传达给你的爱恋"
+        ]
+      },
+      {
+        "ids": [
+          "v20424"
+        ],
+        "names": [
+          "Summer Pockets",
+          "夏日口袋"
+        ]
+      },
+      {
+        "ids": [
+          "v24987"
+        ],
+        "names": [
+          "アインシュタインより愛を込めて"
+        ]
+      },
+      {
+        "ids": [
+          "v28309"
+        ],
+        "names": [
+          "閃鋼のクラリアス"
+        ]
+      },
+      {
+        "ids": [
+          "v31436"
+        ],
+        "names": [
+          "アインシュタインより愛を込めて APOLLOCRISIS"
+        ]
+      },
+      {
+        "ids": [
+          "v47937"
+        ],
+        "names": [
+          "anemoi"
+        ]
+      },
+      {
+        "ids": [
+          "v48838"
+        ],
+        "names": [
+          "FORTUNE×WORLD"
+        ]
+      },
+      {
+        "ids": [
+          "v22313"
+        ],
+        "names": [
+          "さくら、もゆ。",
+          "樱花萌放"
+        ]
+      },
+      {
+        "ids": [
+          "v15871"
+        ],
+        "names": [
+          "紙の上の魔法使い",
+          "纸上的魔法使"
+        ]
+      },
+      {
+        "ids": [
+          "v9093"
+        ],
+        "names": [
+          "この大空に、翼をひろげて",
+          "在这苍穹展翅"
+        ]
+      },
+      {
+        "ids": [
+          "v69324"
+        ],
+        "names": [
+          "Summer Pockets Sunnyside Stories",
+          "サマーポケッツ サニーサイドストーリーズ",
+          "Sunnyside Stories"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kamikoi",
+    "title": "可最喜欢你",
+    "condition": "游玩 纸上的魔法使",
+    "type": "titles",
+    "total": 1,
+    "targets": [
+      {
+        "ids": [
+          "v15871"
+        ],
+        "names": [
+          "纸上的魔法使",
+          "紙の上の魔法使い"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gods12",
+    "title": "十二神器",
+    "condition": "游玩一部「十二神器」分类下的作品",
+    "type": "any",
+    "total": 1,
+    "targets": [
+      {
+        "ids": [
+          "v7691"
+        ],
+        "names": [
+          "冲绳奴隶岛"
+        ]
+      },
+      {
+        "ids": [
+          "v9303"
+        ],
+        "names": [
+          "妹调教日记"
+        ]
+      },
+      {
+        "ids": [
+          "v6589"
+        ],
+        "names": [
+          "女装山脉"
+        ]
+      },
+      {
+        "ids": [
+          "v3144"
+        ],
+        "names": [
+          "美好的每一天～不连续的存在～",
+          "素晴らしき日々"
+        ]
+      },
+      {
+        "ids": [
+          "v1085"
+        ],
+        "names": [
+          "3days"
+        ]
+      },
+      {
+        "ids": [
+          "v4334"
+        ],
+        "names": [
+          "电波消失之日"
+        ]
+      },
+      {
+        "ids": [
+          "v97"
+        ],
+        "names": [
+          "沙耶之歌",
+          "沙耶の唄"
+        ]
+      },
+      {
+        "ids": [
+          "v7738"
+        ],
+        "names": [
+          "你和她和她的恋爱。",
+          "君と彼女と彼女の恋"
+        ]
+      },
+      {
+        "ids": [
+          "v8436"
+        ],
+        "names": [
+          "是谁杀死了知更鸟"
+        ]
+      },
+      {
+        "ids": [
+          "v470"
+        ],
+        "names": [
+          "媚肉之香"
+        ]
+      },
+      {
+        "ids": [
+          "v2715"
+        ],
+        "names": [
+          "Dark Blue"
+        ]
+      },
+      {
+        "ids": [
+          "v6540"
+        ],
+        "names": [
+          "Euphoria"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "azarashi",
+    "title": "大就是好",
+    "condition": "游玩三部 Azarashi Soft 的作品",
+    "type": "company",
+    "company": "Azarashi Soft",
+    "aliases": [
+      "azarashi soft",
+      "あざらしそふと"
+    ],
+    "total": 3
+  },
+  {
+    "id": "yoru_hitsuji",
+    "title": "You are LOLICON！",
+    "condition": "游玩三部 Yoru no Hitsuji 的作品",
+    "type": "company",
+    "company": "Yoru no Hitsuji",
+    "aliases": [
+      "yoru no hitsuji",
+      "夜のひつじ"
+    ],
+    "total": 3
+  },
+  {
+    "id": "yosuga",
+    "title": "妹控",
+    "condition": "游玩 缘之空",
+    "type": "titles",
+    "total": 1,
+    "targets": [
+      {
+        "ids": [
+          "v1194"
+        ],
+        "names": [
+          "缘之空",
+          "ヨスガノソラ"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sakumoyu",
+    "title": "这是什么恶作剧吗",
+    "condition": "游玩 樱花萌放",
+    "type": "titles",
+    "total": 1,
+    "targets": [
+      {
+        "ids": [
+          "v22313"
+        ],
+        "names": [
+          "樱花萌放",
+          "さくら、もゆ。"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "maitetsu",
+    "title": "张作霖正在游玩",
+    "condition": "游玩 爱上火车",
+    "type": "titles",
+    "total": 1,
+    "targets": [
+      {
+        "ids": [
+          "v18131"
+        ],
+        "names": [
+          "爱上火车",
+          "まいてつ"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "steins_gate",
+    "title": "一切都是命运石之门的选择",
+    "condition": "游玩 命运石之门",
+    "type": "titles",
+    "total": 1,
+    "targets": [
+      {
+        "ids": [
+          "v2002"
+        ],
+        "names": [
+          "命运石之门",
+          "STEINS;GATE"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "angel_beats",
+    "title": "立于浮华之世，奏响天籁之音",
+    "condition": "游玩 Angel Beats! -1st beat-",
+    "type": "titles",
+    "total": 1,
+    "targets": [
+      {
+        "ids": [
+          "v13774"
+        ],
+        "names": [
+          "Angel Beats! -1st beat-",
+          "Angel Beats"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "august",
+    "title": "八月脸",
+    "condition": "游玩三部 AUGUST 的作品",
+    "type": "company",
+    "company": "AUGUST",
+    "aliases": [
+      "august",
+      "オーガスト"
+    ],
+    "total": 3
+  },
+  {
+    "id": "sanasta",
+    "title": "SanaSta",
+    "condition": "游玩 纯白交响曲 SanaEdition，且最喜爱女主是乾纱凪",
+    "type": "title_fav",
+    "total": 1,
+    "targets": [
+      {
+        "ids": [
+          "v37651"
+        ],
+        "names": [
+          "纯白交响曲SanaEdition",
+          "Mashiro-iro Symphony: Sana Edition"
+        ]
+      }
+    ],
+    "favorites": [
+      {
+        "ids": [
+          "c5103"
+        ],
+        "names": [
+          "乾 紗凪",
+          "乾纱凪"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "reinamanager",
+    "title": "ReinaManager",
+    "condition": "游玩 金辉恋曲四重奏，且最喜爱女主是妃玲奈",
+    "type": "title_fav",
+    "total": 1,
+    "targets": [
+      {
+        "ids": [
+          "v21852"
+        ],
+        "names": [
+          "金辉恋曲四重奏",
+          "金色ラブリッチェ"
+        ]
+      }
+    ],
+    "favorites": [
+      {
+        "ids": [
+          "c64303"
+        ],
+        "names": [
+          "妃 玲奈",
+          "妃玲奈"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lunatranslator",
+    "title": "LunaTranslator",
+    "condition": "游玩 近月少女的礼仪，且最喜爱女主是樱小路露娜",
+    "type": "title_fav",
+    "total": 1,
+    "targets": [
+      {
+        "ids": [
+          "v10680"
+        ],
+        "names": [
+          "近月少女的礼仪"
+        ]
+      }
+    ],
+    "favorites": [
+      {
+        "ids": [
+          "c9482"
+        ],
+        "names": [
+          "桜小路 ルナ",
+          "樱小路露娜"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fairy_tales",
+    "title": "童话故事",
+    "condition": "游玩 放学后的灰姑娘1、放学后的灰姑娘2、丑小鸭与文字祸、大正×对称爱丽丝",
+    "type": "titles",
+    "total": 4,
+    "targets": [
+      {
+        "ids": [
+          "v28283"
+        ],
+        "names": [
+          "放学后的灰姑娘1",
+          "放学后的灰姑娘"
+        ]
+      },
+      {
+        "ids": [
+          "v36131"
+        ],
+        "names": [
+          "放学后的灰姑娘2"
+        ]
+      },
+      {
+        "ids": [
+          "v21667"
+        ],
+        "names": [
+          "丑小鸭与文字祸"
+        ]
+      },
+      {
+        "ids": [
+          "v16032",
+          "v20277"
+        ],
+        "names": [
+          "大正×对称爱丽丝",
+          "大正×対称アリス"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "spring",
+    "title": "春之摇篮曲",
+    "condition": "游玩 樱花萌放、樱之诗、樱云＊绯色之恋、花咲ワークスプリング！",
+    "type": "titles",
+    "total": 4,
+    "targets": [
+      {
+        "ids": [
+          "v22313"
+        ],
+        "names": [
+          "樱花萌放",
+          "さくら、もゆ。"
+        ]
+      },
+      {
+        "ids": [
+          "v562"
+        ],
+        "names": [
+          "樱之诗",
+          "サクラノ詩"
+        ]
+      },
+      {
+        "ids": [
+          "v26664"
+        ],
+        "names": [
+          "樱云＊绯色之恋",
+          "Sakura no Kumo * Scarlet no Koi"
+        ]
+      },
+      {
+        "ids": [
+          "v16070"
+        ],
+        "names": [
+          "花咲ワークスプリング",
+          "花咲Workspring"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "summer",
+    "title": "夏之奏鸣歌",
+    "condition": "游玩 夏日口袋、夏空彼方、夏空的英仙座、青空下的约定",
+    "type": "titles",
+    "total": 4,
+    "targets": [
+      {
+        "ids": [
+          "v20424"
+        ],
+        "names": [
+          "Summer Pockets",
+          "夏日口袋"
+        ]
+      },
+      {
+        "ids": [
+          "v701"
+        ],
+        "names": [
+          "夏空彼方",
+          "夏空カナタ"
+        ]
+      },
+      {
+        "ids": [
+          "v10597"
+        ],
+        "names": [
+          "夏空的英仙座",
+          "夏空のペルセウス"
+        ]
+      },
+      {
+        "ids": [
+          "v182"
+        ],
+        "names": [
+          "青空下的约定",
+          "この青空に約束を"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "autumn",
+    "title": "秋之交响乐",
+    "condition": "游玩 FLOWERS 秋篇、海猫鸣泣之时、anemoi、きっと、澄みわたる朝色よりも",
+    "type": "titles",
+    "total": 4,
+    "targets": [
+      {
+        "ids": [
+          "v18152"
+        ],
+        "names": [
+          "FLOWERS 秋篇",
+          "FLOWERS -Le volume sur automne-"
+        ]
+      },
+      {
+        "ids": [
+          "v24"
+        ],
+        "names": [
+          "海猫鸣泣之时",
+          "うみねこのなく頃に"
+        ]
+      },
+      {
+        "ids": [
+          "v47937"
+        ],
+        "names": [
+          "anemoi"
+        ]
+      },
+      {
+        "ids": [
+          "v1483"
+        ],
+        "names": [
+          "きっと、澄みわたる朝色よりも"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "winter",
+    "title": "冬之圆舞曲",
+    "condition": "游玩 纯白交响曲、白色相簿2、星辰恋曲的白色永恒、初雪樱",
+    "type": "titles",
+    "total": 4,
+    "targets": [
+      {
+        "ids": [
+          "v1552"
+        ],
+        "names": [
+          "纯白交响曲",
+          "Mashiro-iro Symphony"
+        ]
+      },
+      {
+        "ids": [
+          "v7771"
+        ],
+        "names": [
+          "白色相簿2"
+        ]
+      },
+      {
+        "ids": [
+          "v14265"
+        ],
+        "names": [
+          "星辰恋曲的白色永恒",
+          "星織ユメミライ"
+        ]
+      },
+      {
+        "ids": [
+          "v7302"
+        ],
+        "names": [
+          "初雪樱",
+          "はつゆきさくら"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "doomsday",
+    "title": "末日旅者",
+    "condition": "游玩 *eden、ATRI、星之终途、SWAN SONG、秽翼的尤斯蒂娅",
+    "type": "titles",
+    "total": 5,
+    "targets": [
+      {
+        "ids": [
+          "v1286"
+        ],
+        "names": [
+          "*eden",
+          "eden*"
+        ]
+      },
+      {
+        "ids": [
+          "v27448"
+        ],
+        "names": [
+          "ATRI"
+        ]
+      },
+      {
+        "ids": [
+          "v29443"
+        ],
+        "names": [
+          "星之终途",
+          "終のステラ"
+        ]
+      },
+      {
+        "ids": [
+          "v914"
+        ],
+        "names": [
+          "SWAN SONG"
+        ]
+      },
+      {
+        "ids": [
+          "v3770"
+        ],
+        "names": [
+          "秽翼的尤斯蒂娅",
+          "穢翼のユースティア"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "yuzusoft_true",
+    "title": "真正的柚子厨",
+    "condition": "游玩 管乐恋曲、ExE、PARQUET",
+    "type": "titles",
+    "total": 3,
+    "targets": [
+      {
+        "ids": [
+          "v532"
+        ],
+        "names": [
+          "管乐恋曲",
+          "ぶらばん！"
+        ]
+      },
+      {
+        "ids": [
+          "v83"
+        ],
+        "names": [
+          "ExE"
+        ]
+      },
+      {
+        "ids": [
+          "v31807"
+        ],
+        "names": [
+          "PARQUET"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "maruto",
+    "title": "丸户老贼",
+    "condition": "游玩三部丸户史明执笔的作品",
+    "type": "titles",
+    "total": 3,
+    "targets": [
+      {
+        "ids": [
+          "v4984"
+        ],
+        "names": [
+          "Ripple ～ブルーシールへようこそっ～"
+        ]
+      },
+      {
+        "ids": [
+          "v682"
+        ],
+        "names": [
+          "ショコラ ～maid cafe \"curio\"～"
+        ]
+      },
+      {
+        "ids": [
+          "v1455"
+        ],
+        "names": [
+          "Folklore Jam"
+        ]
+      },
+      {
+        "ids": [
+          "v3984"
+        ],
+        "names": [
+          "V.G.Neo"
+        ]
+      },
+      {
+        "ids": [
+          "v309"
+        ],
+        "names": [
+          "DUEL SAVIOR"
+        ]
+      },
+      {
+        "ids": [
+          "v1456"
+        ],
+        "names": [
+          "ままらぶ"
+        ]
+      },
+      {
+        "ids": [
+          "v683"
+        ],
+        "names": [
+          "パルフェ ～ショコラ second brew～"
+        ]
+      },
+      {
+        "ids": [
+          "v182"
+        ],
+        "names": [
+          "この青空に約束を―",
+          "青空下的约定"
+        ]
+      },
+      {
+        "ids": [
+          "v684"
+        ],
+        "names": [
+          "フォセット ～Cafe au Le Ciel Bleu～"
+        ]
+      },
+      {
+        "ids": [
+          "v415"
+        ],
+        "names": [
+          "世界でいちばんNGな恋"
+        ]
+      },
+      {
+        "ids": [
+          "v7771"
+        ],
+        "names": [
+          "WHITE ALBUM2",
+          "白色相簿2"
+        ]
+      },
+      {
+        "ids": [
+          "v16493"
+        ],
+        "names": [
+          "WHITE ALBUM2 ミニアフターストーリー"
+        ]
+      },
+      {
+        "ids": [
+          "v16566"
+        ],
+        "names": [
+          "冴えない彼女の育てかた -blessing flowers-"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sakaki",
+    "title": "3p爱好者",
+    "condition": "游玩三部榊伞执笔的作品",
+    "type": "titles",
+    "total": 3,
+    "targets": [
+      {
+        "ids": [
+          "v6173"
+        ],
+        "names": [
+          "つよきす３学期"
+        ]
+      },
+      {
+        "ids": [
+          "v6245"
+        ],
+        "names": [
+          "真剣で私に恋しなさい！S"
+        ]
+      },
+      {
+        "ids": [
+          "v9879"
+        ],
+        "names": [
+          "辻堂さんの純愛ロード"
+        ]
+      },
+      {
+        "ids": [
+          "v12283"
+        ],
+        "names": [
+          "辻堂さんのバージンロード"
+        ]
+      },
+      {
+        "ids": [
+          "v12481"
+        ],
+        "names": [
+          "つよきす NEXT"
+        ]
+      },
+      {
+        "ids": [
+          "v13711"
+        ],
+        "names": [
+          "ひこうき雲の向こう側"
+        ]
+      },
+      {
+        "ids": [
+          "v16099"
+        ],
+        "names": [
+          "クロガネ回姫譚－閃夜一夜－"
+        ]
+      },
+      {
+        "ids": [
+          "v18005"
+        ],
+        "names": [
+          "つよきす FESTIVAL"
+        ]
+      },
+      {
+        "ids": [
+          "v20196"
+        ],
+        "names": [
+          "しゅがてん！-sugarfull tempering-"
+        ]
+      },
+      {
+        "ids": [
+          "v21122"
+        ],
+        "names": [
+          "みなとカーニバル FD"
+        ]
+      },
+      {
+        "ids": [
+          "v21852"
+        ],
+        "names": [
+          "金色ラブリッチェ",
+          "金辉恋曲四重奏"
+        ]
+      },
+      {
+        "ids": [
+          "v21279"
+        ],
+        "names": [
+          "まおてん"
+        ]
+      },
+      {
+        "ids": [
+          "v24717"
+        ],
+        "names": [
+          "金色ラブリッチェ -Golden Time-"
+        ]
+      },
+      {
+        "ids": [
+          "v24798"
+        ],
+        "names": [
+          "EVE rebirth terror"
+        ]
+      },
+      {
+        "ids": [
+          "v28124"
+        ],
+        "names": [
+          "きらら★キララNTR"
+        ]
+      },
+      {
+        "ids": [
+          "v28297"
+        ],
+        "names": [
+          "星空鉄道とシロの旅"
+        ]
+      },
+      {
+        "ids": [
+          "v33036"
+        ],
+        "names": [
+          "AMBITIOUS MISSION"
+        ]
+      },
+      {
+        "ids": [
+          "v32893"
+        ],
+        "names": [
+          "EVE ghost enemies"
+        ]
+      },
+      {
+        "ids": [
+          "v42712"
+        ],
+        "names": [
+          "AMBITIOUS MISSION アフターエピソード1"
+        ]
+      },
+      {
+        "ids": [
+          "v46789"
+        ],
+        "names": [
+          "AMBITIOUS MISSION アフターエピソード2"
+        ]
+      },
+      {
+        "ids": [
+          "v56650"
+        ],
+        "names": [
+          "ライムライト・レモネードジャム"
+        ]
+      },
+      {
+        "ids": [
+          "v57252"
+        ],
+        "names": [
+          "何度目かのはじめまして"
+        ]
+      },
+      {
+        "ids": [
+          "v60331"
+        ],
+        "names": [
+          "とける風花とシロうさぎ"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "summer_pockets_side",
+    "title": "唯有那份炫目，未曾忘却",
+    "condition": "游玩 夏日口袋 和 Summer Pockets Sunnyside Stories",
+    "type": "titles",
+    "total": 2,
+    "targets": [
+      {
+        "ids": [
+          "v20424"
+        ],
+        "names": [
+          "Summer Pockets",
+          "夏日口袋"
+        ]
+      },
+      {
+        "ids": [
+          "v69324"
+        ],
+        "names": [
+          "Summer Pockets sidestory"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "koikari",
+    "title": "好女人还是坏女人",
+    "condition": "游玩 想要传达给你的爱恋",
+    "type": "titles",
+    "total": 1,
+    "targets": [
+      {
+        "ids": [
+          "v17516"
+        ],
+        "names": [
+          "想要传达给你的爱恋",
+          "恋×シンアイ彼女",
+          "Koi x Shin Ai Kanojo"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rance_4",
+    "title": "Rance",
+    "condition": "游玩至少 4 部兰斯系列作品（正统编号 I~X）",
+    "type": "titles",
+    "total": 4,
+    "targets": [
+      {
+        "ids": [
+          "v1414"
+        ],
+        "names": [
+          "Rance -Hikari o Motomete-",
+          "Rance I",
+          "兰斯1",
+          "ランス1"
+        ]
+      },
+      {
+        "ids": [
+          "v1427"
+        ],
+        "names": [
+          "Rance II -Hangyaku no Shoujo-tachi-",
+          "Rance II",
+          "兰斯2",
+          "ランスII"
+        ]
+      },
+      {
+        "ids": [
+          "v1829"
+        ],
+        "names": [
+          "Rance III - Leazas Kanraku -",
+          "Rance III",
+          "兰斯3",
+          "ランスIII"
+        ]
+      },
+      {
+        "ids": [
+          "v2040"
+        ],
+        "names": [
+          "Rance IV - Kyoudan no Isan -",
+          "Rance IV",
+          "兰斯4",
+          "ランスIV"
+        ]
+      },
+      {
+        "ids": [
+          "v2046"
+        ],
+        "names": [
+          "Rance 5D - Hitoribocchi no Onna no Ko -",
+          "Rance 5D",
+          "兰斯5D",
+          "ランス5D"
+        ]
+      },
+      {
+        "ids": [
+          "v2047"
+        ],
+        "names": [
+          "Rance VI - Zeth Houkai -",
+          "Rance VI",
+          "兰斯6",
+          "ランスVI"
+        ]
+      },
+      {
+        "ids": [
+          "v487"
+        ],
+        "names": [
+          "Sengoku Rance",
+          "戦国ランス",
+          "战国兰斯",
+          "兰斯7",
+          "Rance VII"
+        ]
+      },
+      {
+        "ids": [
+          "v6985"
+        ],
+        "names": [
+          "Rance Quest",
+          "ランス・クエスト",
+          "兰斯8",
+          "Rance VIII"
+        ]
+      },
+      {
+        "ids": [
+          "v13802"
+        ],
+        "names": [
+          "Rance IX - Helman Kakumei -",
+          "ランスIX－ヘルマン革命－",
+          "兰斯9",
+          "Rance IX"
+        ]
+      },
+      {
+        "ids": [
+          "v20802"
+        ],
+        "names": [
+          "Rance X -Kessen-",
+          "Rance Ⅹ -決戦-",
+          "兰斯10",
+          "Rance X"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hidden_luna_otome",
+    "title": "败军之妹，不敢言兵",
+    "hidden": true,
+    "condition": "游玩 少女理论及其周边，且最喜欢女主是 樱小路露娜",
+    "type": "title_fav",
+    "total": 1,
+    "targets": [
+      {
+        "ids": [
+          "v12246"
+        ],
+        "names": [
+          "少女理论及其周边",
+          "乙女理論とその周辺",
+          "Otome Riron to Sono Shuuhen"
+        ]
+      }
+    ],
+    "favorites": [
+      {
+        "ids": [
+          "c9482"
+        ],
+        "names": [
+          "桜小路 ルナ",
+          "樱小路露娜",
+          "Sakurakouji Luna"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "loli_island",
+    "title": "重生萝莉岛",
+    "condition": "游玩 重生萝莉岛",
+    "type": "titles",
+    "total": 1,
+    "targets": [
+      {
+        "ids": [
+          "v7691"
+        ],
+        "names": [
+          "重生萝莉岛",
+          "冲绳奴隶岛"
+        ]
+      }
+    ],
+    "hidden": true
+  },
+  {
+    "id": "hidden_human_nature",
+    "title": "人之常情",
+    "hidden": true,
+    "condition": "游玩 近月少女的礼仪 且最喜爱女主是 小仓朝日/大藏游星；或游玩 少女*领域 且最喜爱女主是 飞鸟凑",
+    "type": "title_fav_any",
+    "total": 1,
+    "cases": [
+      {
+        "targets": [
+          {
+            "ids": [
+              "v10680"
+            ],
+            "names": [
+              "近月少女的礼仪",
+              "月に寄りそう乙女の作法"
+            ]
+          }
+        ],
+        "favorites": [
+          {
+            "ids": [
+              "c9481"
+            ],
+            "names": [
+              "小倉 朝日",
+              "小仓朝日",
+              "大蔵 遊星",
+              "大藏游星",
+              "Ookura Asahi"
+            ]
+          }
+        ]
+      },
+      {
+        "targets": [
+          {
+            "ids": [
+              "v18149"
+            ],
+            "names": [
+              "少女*领域",
+              "少女领域",
+              "オトメ＊ドメイン",
+              "Otome Domain"
+            ]
+          }
+        ],
+        "favorites": [
+          {
+            "ids": [
+              "c41537"
+            ],
+            "names": [
+              "飛鳥 湊",
+              "飞鸟凑",
+              "Asuka Minato"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hidden_all",
+    "title": "全收集",
+    "hidden": true,
+    "condition": "除隐藏成就外其他成就全部解锁",
+    "type": "all_others",
+    "total": 1
+  }
+]
