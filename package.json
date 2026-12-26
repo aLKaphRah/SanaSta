@@ -1,7 +1,7 @@
 {
   "name": "sanasta",
   "productName": "SanaSta",
-  "version": "2.7.5",
+  "version": "2.7.6",
   "description": "SanaSta · Galgame 游玩数据统计 (VNDB)",
   "main": "main/main.js",
   "private": true,
@@ -19,6 +19,7 @@
     "echarts": "^5.5.1"
   }
 }
+
 
 
 

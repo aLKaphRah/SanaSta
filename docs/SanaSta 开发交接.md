@@ -1,7 +1,7 @@
 # SanaSta · 开发交接文档
 
 > 写给接手维护的人（或未来的自己）。目标：**能在 30 分钟内知道「要改的东西在哪、怎么验证、怎么发版」。**
-> 代码位置：`C:\dsh\gal统计\galstats\` · 线上版本 v2.7.4 · 仓库 `github.com/aLKaphRah/SanaSta`
+> 代码位置：`C:\dsh\gal统计\galstats\` · 线上版本 v2.7.6 · 仓库 `github.com/aLKaphRah/SanaSta`
 
 ---
 
@@ -431,3 +431,11 @@ Copy-Item target\release\sanasta.exe 'C:\Apps\SanaSta\SanaSta.exe' -Force   # �
 - **统计图展开**：前端 `S.chartsExpanded`（对象 id→bool），`renderStatsCharts` 按它选择 `maxRows`；`fitChartHeight` 可逆设置高度（先清空 style.height 再按需撑高）；切换页面时 `go()` 清空。可展开的 4 张：chart-dev / chart-va-all / chart-va-fav / chart-dev-avg（`EXPANDABLE_CHARTS`）。
 - **新建作品备注**：`game_create` 新增 `note: Option<String>`，commit 内 `set_game_note(ng.row, note)`；前端 `#cg-note`。
 - **源码发布**：git 直连 github 不通，用 GitHub REST Git Data API（blobs→tree→commit→update ref）推送源码；Release 同时附 `SanaSta-<ver>-Source.zip`。README 含"从源码构建"。
+
+---
+
+## v2.7.6 维护要点（2026-12-26）
+
+- **闪退修复**：`stats.rs` 评分区间分箱抽出 `score_bin_bounds(min,max)` 与 `clamp_score(t)`：评分先夹紧到 0~10；当 min==max（尤其全 10.0）时 lo=9.5/hi=10.0 保证至少一档；分箱循环后再做一次空兜底；索引用 `min(len-1)` 兜底。单元测试 `stats::stats_bin_tests` 与 `stats::stats_build_tests`（含直接调用 `build_stats` 的全 10 分用例）。**注意用 `cargo test --release --lib stats_`（测试在 lib target；`--bin sanasta` 匹配 0 个）**。
+- **加载遮罩最短显示**：`core.js` 的 `loading()`：`LOADING_MIN_MS = 380`，隐藏改为定时器（`__loadingHideTimer`，新 loading(true) 会清掉定时器），避免快速操作在绘制一帧前就被 `guard` 的 finally 隐藏；启动时用 `new Image()` 预加载 loading/writing/searching 三张图。
+

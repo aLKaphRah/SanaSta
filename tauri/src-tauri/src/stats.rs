@@ -254,12 +254,9 @@ pub fn build_stats(
         let totals: Vec<f64> = scored.iter().map(|g| g.total.unwrap()).collect();
         let min = totals.iter().cloned().fold(f64::INFINITY, f64::min);
         let max = totals.iter().cloned().fold(f64::NEG_INFINITY, f64::max);
-        let lo = (min * 2.0).floor() / 2.0;
-        // 总评上限就是 10 分，区间上界不允许超过 10（否则会冒出一个 10.0–10.5 的不可能区间）
-        let mut hi = ((max * 2.0).ceil() / 2.0).min(10.0);
-        if hi <= lo {
-            hi = (lo + 0.5).min(10.0);
-        }
+        // 分箱只认 0~10 的物理范围；单一分值/越界值也保证至少一个区间
+        // （v2.7.6 修复：全部已评分作品都是 10.0 分时曾算出 0 个区间 → bins[0] 越界 panic 闪退）
+        let (lo, hi) = score_bin_bounds(min, max);
         let mut v = lo;
         while v < hi - 1e-9 {
             let to = ((v + 0.5) * 10.0).round() / 10.0;
@@ -273,13 +270,19 @@ pub fn build_stats(
             }));
             v += 0.5;
         }
+        // 兜底：任何情况下都不能让分箱为空（后面有 bins_json[idx] 访问）
+        if bins_json.is_empty() {
+            bins_json.push(json!({
+                "from": lo, "to": hi, "label": format!("{:.1}–{:.1}", lo, hi),
+                "count": 0, "games": Vec::<String>::new(),
+            }));
+        }
+        let last_bin = bins_json.len() - 1;
         for g in &scored {
             let t = g.total.unwrap();
-            let mut idx = ((t - lo) / 0.5).floor() as i64;
-            if idx < 0 {
-                idx = 0;
-            }
-            let idx = (idx as usize).min(bins_json.len() - 1);
+            let tc = clamp_score(t);
+            let idx = (((tc - lo) / 0.5).floor() as i64).max(0) as usize;
+            let idx = idx.min(last_bin);
             let c = bins_json[idx]["count"].as_u64().unwrap_or(0) + 1;
             bins_json[idx]["count"] = json!(c);
             bins_json[idx]["games"].as_array_mut().unwrap().push(json!(g.name));
@@ -400,4 +403,105 @@ pub fn build_stats(
         "devAvg": dev_avg,
         "releaseYears": release_years,
     })
+}
+
+/// 评分夹紧到 0~10 的物理范围
+fn clamp_score(t: f64) -> f64 {
+    if t < 0.0 {
+        0.0
+    } else if t > 10.0 {
+        10.0
+    } else {
+        t
+    }
+}
+
+/// 评分区间的上下界（0.5 一档，物理范围 0~10）。保证恒有 hi > lo（至少一个区间）。
+/// v2.7.6：全部已评分作品都是 10.0 分时，旧实现 hi 被夹到 10 且 lo=10 → 0 个区间 → bins[0] 越界 panic。
+fn score_bin_bounds(min: f64, max: f64) -> (f64, f64) {
+    let min = clamp_score(min);
+    let max = clamp_score(max);
+    let mut lo = (min * 2.0).floor() / 2.0;
+    let mut hi = ((max * 2.0).ceil() / 2.0).min(10.0);
+    if hi <= lo + 1e-9 {
+        if hi >= 10.0 {
+            lo = 9.5;
+            hi = 10.0;
+        } else {
+            hi = (lo + 0.5).min(10.0);
+            if hi <= lo + 1e-9 {
+                lo = (hi - 0.5).max(0.0);
+            }
+        }
+    }
+    (lo, hi)
+}
+
+#[cfg(test)]
+mod stats_bin_tests {
+    use super::*;
+
+    fn bin_count(min: f64, max: f64) -> usize {
+        let (lo, hi) = score_bin_bounds(min, max);
+        let mut v = lo;
+        let mut n = 0;
+        while v < hi - 1e-9 {
+            n += 1;
+            v += 0.5;
+        }
+        n
+    }
+
+    #[test]
+    fn all_tens_have_a_bin() {
+        assert_eq!(score_bin_bounds(10.0, 10.0), (9.5, 10.0));
+        assert!(bin_count(10.0, 10.0) >= 1);
+    }
+
+    #[test]
+    fn single_value_has_a_bin() {
+        for v in [0.0, 2.5, 5.0, 9.5, 10.0] {
+            assert!(bin_count(v, v) >= 1, "value {v}");
+        }
+    }
+
+    #[test]
+    fn out_of_range_is_clamped() {
+        assert!(bin_count(-3.0, 12.0) >= 1);
+        assert!(bin_count(11.0, 12.0) >= 1);
+        assert!(bin_count(-5.0, -1.0) >= 1);
+    }
+
+    #[test]
+    fn normal_span_unchanged() {
+        assert_eq!(score_bin_bounds(7.5, 9.0), (7.5, 9.0));
+        assert_eq!(score_bin_bounds(6.2, 8.9), (6.0, 9.0));
+    }
+}
+
+#[cfg(test)]
+mod stats_build_tests {
+    use super::*;
+
+    #[test]
+    fn build_stats_all_tens_no_panic() {
+        let games: Vec<GameRow> = (0..3)
+            .map(|i| GameRow { name: format!("g{i}"), total: Some(10.0), vn_id: None })
+            .collect();
+        let vns: HashMap<String, Vn> = HashMap::new();
+        let val = build_stats(&games, &vns, &[], true, &[]);
+        let bins = val["scoreBins"].as_array().unwrap();
+        assert!(!bins.is_empty(), "all-10 scores must still produce at least one bin");
+        let sum: u64 = bins.iter().map(|b| b["count"].as_u64().unwrap()).sum();
+        assert_eq!(sum, 3);
+        assert_eq!(bins[0]["label"], "9.5–10.0");
+    }
+
+    #[test]
+    fn build_stats_no_scored_games_ok() {
+        let games = vec![GameRow { name: "x".into(), total: None, vn_id: None }];
+        let vns: HashMap<String, Vn> = HashMap::new();
+        let val = build_stats(&games, &vns, &[], true, &[]);
+        assert_eq!(val["scoreBins"].as_array().unwrap().len(), 0);
+    }
 }

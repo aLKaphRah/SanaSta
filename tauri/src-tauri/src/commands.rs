@@ -26,7 +26,7 @@ pub struct AppState {
 pub type Shared = Mutex<AppState>;
 
 /// 当前版本号（发版时改这里 + tauri.conf.json + installer.iss）
-pub const APP_VERSION: &str = "2.7.5";
+pub const APP_VERSION: &str = "2.7.6";
 
 /* ------------------------------------------------------------------ */
 /* 工具                                                                */
@@ -3303,4 +3303,5 @@ pub fn wall_delete(state: State<'_, Shared>, image_id: String, row: u32, col: u3
     let _ = result;
     Ok(json!({ "ok": true, "deletedFavorites": del_indices.len(), "model": model }))
 }
+
 

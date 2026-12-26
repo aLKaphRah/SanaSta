@@ -119,10 +119,15 @@ function toast(msg, type = '') {
   $('#toasts').appendChild(d);
   setTimeout(() => { d.style.transition = 'opacity .3s'; d.style.opacity = '0'; setTimeout(() => d.remove(), 320); }, type === 'error' ? 5200 : 2600);
 }
+const LOADING_MIN_MS = 380;
+let __loadingShownAt = 0;
+let __loadingHideTimer = 0;
 function loading(on, text = '加载中…', kind) {
   S.busy = Math.max(0, S.busy + (on ? 1 : -1));
   const el = $('#loading');
   if (on) {
+    if (__loadingHideTimer) { clearTimeout(__loadingHideTimer); __loadingHideTimer = 0; }
+    if (el.hidden) __loadingShownAt = performance.now();
     $('#loading-text').textContent = text;
     const img = $('#loading-img');
     // kind 显式指定用哪张图：writing=写入表格/保存，searching=VNDB 搜索/抓取；缺省按文字推断
@@ -130,9 +135,27 @@ function loading(on, text = '加载中…', kind) {
     if (img) img.src = 'assets/' + k + '.png';
     el.hidden = false;
   }
-  else if (S.busy === 0) el.hidden = true;
+  else if (S.busy === 0) {
+    // 至少显示一小段时间：很快完成的操作（如删除非收藏女主）不会在第一次绘制前就被隐藏，
+    // 避免用户看到"有时候没有加载图"（v2.7.6）
+    const remain = LOADING_MIN_MS - (performance.now() - __loadingShownAt);
+    if (remain > 0) {
+      if (!__loadingHideTimer) {
+        __loadingHideTimer = setTimeout(() => {
+          __loadingHideTimer = 0;
+          if (S.busy === 0) el.hidden = true;
+        }, remain);
+      }
+    } else {
+      if (__loadingHideTimer) { clearTimeout(__loadingHideTimer); __loadingHideTimer = 0; }
+      el.hidden = true;
+    }
+  }
   else { /* 仍有任务 */ }
 }
+// 预先加载三张加载遮罩图，避免第一次显示时短暂空白（v2.7.6）
+try { ['assets/loading.png', 'assets/writing.png', 'assets/searching.png'].forEach((u) => { const im = new Image(); im.src = u; }); } catch (_) {}
+
 async function guard(fn, text) {
   try { return await fn(); }
   catch (e) { console.error(e); toast(e.message || String(e), 'error'); return null; }

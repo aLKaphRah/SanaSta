@@ -1,7 +1,7 @@
 ; SanaSta 安装脚本（Inno Setup 6）
 ; 支持：全新安装 / 覆盖升级（保留上次安装目录与数据）/ 自动补齐 WebView2 运行时 / 卸载
 #define MyAppName "SanaSta"
-#define MyAppVersion "2.7.5"
+#define MyAppVersion "2.7.6"
 #define MyAppPublisher "SanaSta"
 #define MyAppExeName "SanaSta.exe"
 #define MyAppId "{{8F3C1D42-7A6B-4E19-9C3D-5B2E7A91F0C4}"
@@ -113,6 +113,7 @@ end;
 [UninstallRun]
 ; 卸载时先关掉程序
 Filename: "{cmd}"; Parameters: "/C taskkill /IM SanaSta.exe /F"; Flags: runhidden; RunOnceId: "KillApp"
+
 
 
 
